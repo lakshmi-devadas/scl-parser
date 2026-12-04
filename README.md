@@ -77,10 +77,10 @@ tests/          parser, checks, security and app tests
 
 ## What I learned
 
-<!-- Your own words. Prompts:
-- What surprised you about how GOOSE subscriptions are linked (ExtRef → dataset → GSEControl → Communication/GSE)?
-- Which check would have saved you time on a real project, and why?
-- What you would add next (Sampled Values? SLD view? ICD vs SCD comparison?) and why -->
+- **A GOOSE subscription is a chain, and any link can break.** The subscriber's `ExtRef` names a signal; that signal must sit in a dataset on the publisher; the dataset must be attached to a `GSEControl` block; and that block needs a `Communication/GSE` address (MAC, APPID, VLAN). Each IED can look correct on its own while the chain between them is broken. That's why the parser walks every `ExtRef` back to the exact dataset member and GOOSE block that carries it, and flags any subscription it can't trace.
+- **Small file details matter.** Edition 2 files can contain `ExtRef` entries with no publisher yet (placeholders for later binding), so the parser skips those instead of reporting them as errors. MAC addresses appear in mixed case across tools, so the duplicate check compares them case-insensitively.
+- **An uploaded file is untrusted input.** An XML file can try to pull in other files from the server through external entities (XXE). The parser has entity resolution and network access turned off, and one test proves such a file is refused. It also reminded me never to put real substation files on a public app.
+- **What I'd add next:** comparing two SCD revisions and listing what changed: new or removed subscriptions, changed IPs and APPIDs. On a project, the question is usually "what's different from the last issued version?", not "what's in this file?".
 
 ## Roadmap
 
