@@ -5,8 +5,7 @@
 **A Streamlit web app that turns an IEC 61850 SCL file (SCD, CID, ICD) into an engineering inventory.**
 It reads the IEDs and IP addresses, GOOSE publishers and subscribers, datasets and report control blocks. It runs the consistency checks engineers usually do by eye, and exports everything to one Excel workbook.
 
-<!-- After deploying on Streamlit Community Cloud, replace this line with:
-**▶ Live app:** https://YOUR-APP.streamlit.app -->
+**▶ Live app:** https://scl-parser.streamlit.app
 
 ![Checks tab](docs/checks.png)
 
